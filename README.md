@@ -82,3 +82,4 @@ node scripts/export-offline.mjs
 ## 开源与公益声明
 
 本项目采用 [MIT License](LICENSE) 开源，完全公益免费，无任何广告或商业内购，欢迎学习、分享、二创与历史科普用途。
+本项目史实把关与实机测试，代码、原创场景与宣传配乐均由Gemini4Neon制作而成，难免有纰漏之处，请见谅。
