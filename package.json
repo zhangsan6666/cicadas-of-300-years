@@ -1,0 +1,12 @@
+{
+  "name": "chan-sheng-san-bai-zai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "蝉声三百载·碎片录 — Non-linear Wei-Jin Southern & Northern Dynasties free-exploration RPG built with HKUDS/Game-Anything design & verification principles.",
+  "type": "module",
+  "scripts": {
+    "serve": "node serve.mjs",
+    "verify": "node scripts/verify-ga.mjs",
+    "export": "node scripts/export-offline.mjs"
+  }
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>蝉声三百载 · 碎片录 — 魏晋南北朝非线性探索 RPG</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-root">
+    <!-- Title Screen (Game-Anything start screen contract: paused until Start) -->
+    <section id="titleScreen" class="title-screen" aria-label="开始界面">
+      <div class="title-bg" style="background-image:url('assets/bg/hub_courtyard.jpg')"></div>
+      <div class="title-veil"></div>
+      <div class="title-card">
+        <div class="title-kicker">公元 220 — 589 年 · 非线性自由探索史学 RPG</div>
+        <h1 class="title-main">蝉声三百载 <span class="title-sep">·</span> 碎片录</h1>
+        <p class="title-sub">
+          魏晋南北朝从不是一条单线兴衰，而是洛阳、江左、中原坞堡、塞上六镇与关陇河西彼此牵动的整体与局部剧变。
+        </p>
+
+        <div class="title-rules">
+          <div class="rule-chip">
+            <strong>自由踏查</strong>
+            <span>五域双时层无固定先后，漫步对话并拾取 19 枚跨地域历史残片。</span>
+          </div>
+          <div class="rule-chip">
+            <strong>时层切换</strong>
+            <span>在同一片土地按 <kbd>T</kbd> 触碰时隙碑，亲眼目睹数百年间的续与断。</span>
+          </div>
+          <div class="rule-chip">
+            <strong>因果织网</strong>
+            <span>按 <kbd>K</kbd> 织合 6 道整体命题，并在史镜沙盘中推演制度耦合与反噬。</span>
+          </div>
+        </div>
+
+        <div class="title-actions">
+          <button type="button" id="btnContinue" class="btn-primary hidden">继续上次纪行</button>
+          <button type="button" id="btnStartNew" class="btn-primary">启程踏查（新纪行）</button>
+          <button type="button" id="btnTitleMute" class="btn-ghost">声景：开启</button>
+        </div>
+
+        <div id="recentSessionsBox" class="recent-sessions hidden"></div>
+      </div>
+    </section>
+
+    <!-- Main RPG Viewport -->
+    <main id="gameStage" class="game-stage hidden" aria-label="探索主界面">
+      <canvas id="worldCanvas" class="world-canvas" tabindex="0"></canvas>
+
+      <!-- Subtle film grain overlay -->
+      <div class="grain-layer" aria-hidden="true"></div>
+
+      <!-- Top HUD Bar -->
+      <header class="hud-top">
+        <div class="hud-location">
+          <div class="hud-region-row">
+            <span id="hudRegionName" class="hud-region">蝉庭 · 碎片渡</span>
+            <span id="hudEraYears" class="hud-era">220–589年</span>
+          </div>
+          <div id="hudStratumName" class="hud-stratum">无时夏午 · 千年槐影</div>
+        </div>
+
+        <div class="hud-progress">
+          <button type="button" id="btnHudShards" class="hud-stat" title="查看残片史料库">
+            <span class="stat-icon">◆</span>
+            <span>残片 <b id="hudShardCount">0</b>/19</span>
+          </button>
+          <button type="button" id="btnHudProps" class="hud-stat" title="打开因果残片盘">
+            <span class="stat-icon">✦</span>
+            <span>洞察 <b id="hudPropCount">0</b>/6</span>
+          </button>
+        </div>
+
+        <div class="hud-controls">
+          <button type="button" id="btnSwitchStratum" class="hud-btn" title="切换当前地域时层 [T]">时层 [T]</button>
+          <button type="button" id="btnOpenAtlas" class="hud-btn" title="天下舆图与同步断面 [M]">舆图 [M]</button>
+          <button type="button" id="btnOpenLoom" class="hud-btn accent" title="因果残片盘与史镜沙盘 [K]">因果盘 [K]</button>
+          <button type="button" id="btnToggleMute" class="hud-btn icon-btn" title="开关蝉鸣声景">🔊</button>
+          <button type="button" id="btnPause" class="hud-btn icon-btn" title="暂停 [Esc]">⏸</button>
+        </div>
+      </header>
+
+      <!-- Bottom Ambient Quote & Interaction Prompt -->
+      <footer class="hud-bottom">
+        <div id="ambientBanner" class="ambient-banner">
+          <span class="ambient-dot"></span>
+          <span id="ambientQuoteText">盛夏蝉声从未停歇……</span>
+        </div>
+
+        <button type="button" id="interactPrompt" class="interact-prompt hidden">
+          <kbd>E</kbd> <span id="interactPromptText">交谈</span>
+        </button>
+
+        <div class="controls-hint">WASD / 方向键 / 点击地面移动 · E 互动 · T 换时层 · M 舆图 · K 因果盘</div>
+      </footer>
+
+      <!-- Touch D-Pad for compact/mobile devices -->
+      <div class="touch-pad" aria-label="触控方向键">
+        <button type="button" class="tp-btn tp-up" data-dir="up">▲</button>
+        <div class="tp-mid">
+          <button type="button" class="tp-btn tp-left" data-dir="left">◀</button>
+          <button type="button" class="tp-btn tp-act" id="tpInteract">探</button>
+          <button type="button" class="tp-btn tp-right" data-dir="right">▶</button>
+        </div>
+        <button type="button" class="tp-btn tp-down" data-dir="down">▼</button>
+      </div>
+
+      <!-- Toast Notifications -->
+      <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+    </main>
+
+    <!-- Visual Novel Dialogue Overlay -->
+    <div id="dialogueOverlay" class="overlay-layer hidden" aria-hidden="true"></div>
+
+    <!-- Macro Spatial-Temporal Atlas Overlay -->
+    <div id="atlasOverlay" class="overlay-layer hidden" aria-hidden="true"></div>
+
+    <!-- Kakera Causal Loom & Simulator Overlay -->
+    <div id="loomOverlay" class="overlay-layer hidden" aria-hidden="true"></div>
+
+    <!-- Pause Overlay -->
+    <div id="pauseOverlay" class="overlay-layer pause-layer hidden" aria-hidden="true">
+      <div class="pause-card">
+        <span class="modal-kicker">纪行暂歇 · PAUSED</span>
+        <h2>蝉声暂止</h2>
+        <p id="pauseSummary">已收录 0/19 枚历史残片 · 已织合 0/6 道整体洞察</p>
+        <div class="pause-actions">
+          <button type="button" id="btnResume" class="btn-primary">继续探索</button>
+          <button type="button" id="btnPauseAtlas" class="btn-secondary">打开天下舆图 [M]</button>
+          <button type="button" id="btnPauseLoom" class="btn-secondary">打开因果盘与沙盘 [K]</button>
+          <button type="button" id="btnRestart" class="btn-ghost danger-text">重开新纪行（清除当前进度）</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

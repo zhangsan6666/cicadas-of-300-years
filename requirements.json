@@ -1,0 +1,17 @@
+{
+  "project": "chan-sheng-san-bai-zai",
+  "inspiredByFramework": "HKUDS/Game-Anything",
+  "userPromptSummary": "Free-roaming RPG introducing the full transformations and major historical events of the Wei-Jin Southern & Northern Dynasties (220-589 CE). Inspired by Higurashi's aesthetic atmosphere through 100% original art/audio (no copyrighted assets). Deep, objective, neither romanticizing nor demonizing history. Strictly non-linear, emphasizing whole-vs-local (整体与局部) simultaneous and structural changes.",
+  "coreDesignPillars": [
+    "Non-linear multi-region free exploration: all 6 historical regions are accessible in any order from the central Courtyard of Shards or Macro Atlas.",
+    "Temporal Strata (时层切换): each region lets the player shift between distinct eras on the same geography to observe local continuity and rupture.",
+    "Whole-vs-Local Causal Loom (碎片织网): knowledge is not a passive quiz; players link cross-regional shards and run a rule-driven historical systemic simulator where local reforms produce cross-regional side effects.",
+    "Original Summer-Cicada Visual Novel + Top-Down RPG Aesthetic: sunlit countryside serenity contrasted with structural historical tension (dusk/rain/ash atmospheric shifts, original anime-style multi-expression SVG portraits, procedural cicada/guqin Web Audio).",
+    "Strict historical objectivity: grounded in primary histories (《三国志》《晋书》《资治通鉴》《魏书》《宋书》《洛阳伽蓝记》《颜氏家训》), portraying structural incentives of aristocratic clans, refugees, steppe-sedentary regimes, frontier garrisons, and monasteries without caricatures."
+  ],
+  "controls": {
+    "keyboard": ["WASD / Arrow keys to move", "E / Space / Enter to interact", "T to shift temporal stratum", "M for Macro Atlas", "K for Kakera Causal Loom & Simulator", "Esc to pause/close"],
+    "mouseAndTouch": ["Click/Tap on map to walk", "Click NPCs/Relics/Portals", "On-screen virtual D-pad & action controls on compact/touch screens"]
+  },
+  "verificationGates": ["feel", "ux", "world", "rules_groundTruth", "audio", "agents_api"]
+}

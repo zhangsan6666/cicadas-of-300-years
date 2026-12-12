@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "chan-sheng-san-bai-zai",
+  "title": {
+    "zh-CN": "蝉声三百载 · 碎片录",
+    "en": "Cicadas of Three Hundred Years: Chronicle of Shards"
+  },
+  "subtitle": {
+    "zh-CN": "魏晋南北朝整体与局部变迁 · 非线性自由探索 RPG",
+    "en": "Non-linear Free-Exploration RPG on Whole & Local Transformations of the Wei-Jin Southern & Northern Dynasties (220–589 CE)"
+  },
+  "genre": "non-linear-exploration-rpg",
+  "style": "original-summer-cicada-vn-rpg",
+  "entry": "index.html",
+  "locales": ["zh-CN"],
+  "defaultLocale": "zh-CN",
+  "viewport": {
+    "width": 1280,
+    "height": 720,
+    "orientation": "landscape",
+    "responsive": true
+  },
+  "claims": {
+    "knowledge": true,
+    "agents": true,
+    "offlineCapable": true
+  },
+  "knowledgeSpec": "design/knowledge.json",
+  "requirementsSpec": "requirements.json",
+  "agentApi": {
+    "global": "__GA__",
+    "version": 1,
+    "deterministicSeed": true,
+    "observationSpace": [
+      "regionId",
+      "stratumIndex",
+      "playerGridX",
+      "playerGridY",
+      "collectedShards",
+      "solvedPropositions",
+      "macroVariables"
+    ],
+    "actionSpace": [
+      "move_up",
+      "move_down",
+      "move_left",
+      "move_right",
+      "interact",
+      "switch_stratum",
+      "travel_region",
+      "synthesize_proposition",
+      "run_simulation_policy"
+    ]
+  }
+}

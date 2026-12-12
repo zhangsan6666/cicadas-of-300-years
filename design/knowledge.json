@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "domain": "Chinese Medieval History: Wei, Jin, Southern and Northern Dynasties (220–589 CE)",
+  "coreThesis": "魏晋南北朝并非一条简单的盛衰直线，而是空间上南北与边腹并进、制度上局部改良与整体反噬交织、族群上冲突与深层融合并行的多中心重组过程。",
+  "primarySources": [
+    { "id": "sgz", "title": "《三国志》", "author": "陈寿（西晋）", "scope": "曹魏九品中正制创立、屯田与世族兴起" },
+    { "id": "js", "title": "《晋书》", "author": "房玄龄等（唐）", "scope": "西晋分封、八王之乱、永嘉南渡、东晋门阀与十六国大势" },
+    { "id": "ss", "title": "《宋书》", "author": "沈约（南朝梁）", "scope": "刘裕北府兵代晋、土断、寒人掌机要与南朝财政" },
+    { "id": "ls", "title": "《梁书》与《南史》", "author": "姚思廉 / 李延寿（唐）", "scope": "梁武帝崇佛、舍身同泰寺、侯景之乱与建康浩劫" },
+    { "id": "ws", "title": "《魏书》", "author": "魏收（北齐）", "scope": "拓跋离散部落、太武统一与灭佛、三长均田制、孝文帝迁洛与六镇之乱" },
+    { "id": "zs", "title": "《周书》与《北齐书》", "author": "令狐德棻 / 李百药（唐）", "scope": "东西魏对峙、宇文泰关中本位与府兵制、北周武帝灭佛统一北方" },
+    { "id": "zztj", "title": "《资治通鉴》", "author": "司马光（北宋）", "scope": "跨南北政权同步编年与制度因果评述" },
+    { "id": "lyqlj", "title": "《洛阳伽蓝记》", "author": "杨炫之（东魏）", "scope": "北魏洛阳佛寺繁华与河阴之变后都城荒废的亲历记录" },
+    { "id": "ysjx", "title": "《颜氏家训》", "author": "颜之推（北齐/隋）", "scope": "跨越梁、齐、周、隋四朝士大夫对南朝门阀空心化与乱世求生的冷静自省" },
+    { "id": "ssxy", "title": "《世说新语》", "author": "刘义庆（南朝宋）", "scope": "魏晋清谈、品评风尚与士族精神世界的真实切片" }
+  ],
+  "macroVariables": [
+    { "id": "fiscalCapacity", "name": "中央编户与税源", "desc": "国家直接掌握的编户齐民、均田课税与财政动员能力" },
+    { "id": "aristocracyAutonomy", "name": "门阀与豪强离心", "desc": "世家大族、荫庇佃客与地方坞堡脱离中央控制的程度（过高导致朝廷虚弱，过低需以新官僚/军功替代）" },
+    { "id": "frontierTension", "name": "边镇与军力张力", "desc": "北疆戍卒、流民武装或地方强藩与都城文官核心之间的裂痕与反噬风险" },
+    { "id": "ethnicIntegration", "name": "胡汉与南北整合", "desc": "不同族群、侨姓与吴姓在制度、通婚、兵制与文化上的结构性融合度" },
+    { "id": "civicResilience", "name": "基层秩序存续", "desc": "普通编户、流民、坞堡与地方文脉在战乱中维系生计与文化的韧性" }
+  ],
+  "domainRules": [
+    {
+      "id": "rule_nine_ranks_ossification",
+      "title": "九品中正制的制度漂移",
+      "mechanism": "初衷为战乱后由朝廷派遣中正官替代地方清议选才（220年陈群），但中正官本身由大族担任且缺乏考核制衡，数十年内滑向凭家世定品级，导致门阀离心上升、寒门仕途堵塞、中央选官权旁落。",
+      "ablationEffect": "若去掉九品评定与家世绑定的规则，西晋与东晋世族对皇权的制衡结构将失去制度根基，'王与马共天下'无法形成。",
+      "sources": ["sgz", "js", "zztj"]
+    },
+    {
+      "id": "rule_qiaozhi_vs_tuduan",
+      "title": "侨置白籍与土断的财政拉锯",
+      "mechanism": "永嘉南渡后，东晋设立侨州郡县并给予北来士民白籍免役，短期换取士族拥护与流民安抚；但长期造成中央税源萎缩、吴姓土著承担过重赋役。唯有推行土断（庚戌土断、义熙土断）方能回收税源，却必然触动门阀既得利益。",
+      "ablationEffect": "若去掉白籍免役的财政流失规则，东晋至刘宋便不存在土断改革的迫切财政动因，北府兵与寒门军功亦失去取代门阀的经济空间。",
+      "sources": ["js", "ss", "zztj"]
+    },
+    {
+      "id": "rule_wubao_to_sanzhang",
+      "title": "从坞堡宗主督护到三长均田制",
+      "mechanism": "十六国中原失序时，流民依附豪强坞堡求生，北魏初以宗主督护制默许地方豪强代收赋税（低治理成本、低中央税源）。冯太后与孝文帝改行三长制（邻长、里长、党长）配合均田制，绕开豪强直接清查隐户，大幅重建北方编户税源与基层韧性。",
+      "ablationEffect": "若去掉三长制穿透坞堡荫户的规则，北魏既无法支撑迁都洛阳的巨额开支，隋唐均田与租庸调制也无从谈起。",
+      "sources": ["ws", "zztj"]
+    },
+    {
+      "id": "rule_sinicization_liuzhen_backlash",
+      "title": "太和汉化与六镇边缘化的局部反噬",
+      "mechanism": "孝文帝迁都洛阳并按门第定鲜卑与汉人姓族，虽极大提升了中原文化认同与洛阳繁华，但将留守北疆防御柔然的六镇武人降格为'府户'并堵塞升迁。核心区的成功加速了边疆区的怨怼积聚，最终引爆六镇起义（523）与河阴之变（528）。",
+      "ablationEffect": "若去掉'核心区门阀化加剧边镇张力'的耦合项，孝文帝改革将呈现虚假的单一线性胜利，无法解释北魏何以在盛极之时骤然崩裂。",
+      "sources": ["ws", "lyqlj", "zztj"]
+    },
+    {
+      "id": "rule_monastic_fiscal_paradox",
+      "title": "寺院经济的双面性",
+      "mechanism": "乱世中佛教提供精神慰藉、救荒（如北魏僧祇户）与艺术文化繁荣，但寺院拥有免税免役特权，大量平民投充寺户、权贵大兴佛寺（如梁武帝同泰寺、北魏永宁寺），直接抽干国家税源与兵源，诱发太武帝与北周武帝的毁佛整顿。",
+      "ablationEffect": "若去掉寺院免税对中央税源的虹吸项，历史上两次灭佛便会被误解为纯粹的宗教迫害，而非财政与兵源危机下的政教博弈。",
+      "sources": ["ws", "ls", "zs", "lyqlj"]
+    },
+    {
+      "id": "rule_guanlong_fubing_synthesis",
+      "title": "绝境下的关陇整合与府兵破局",
+      "mechanism": "西魏偏处关中、人口兵力皆逊于东魏与南梁，被迫打破纯血统门阀壁垒：宇文泰推行府兵制与胡汉姓氏互赐、关中本位政策，融合六镇武人军事传统、关中汉族豪强财力与河西保存的汉魏文脉，形成高动员力且较少内耗的关陇集团，最终由北周平齐、隋朝平陈结束分裂。",
+      "ablationEffect": "若去掉'制度整合（胡汉融合+军政合一）对低人口基数的杠杆效应'，则历史推演必将错误预测人口更稠密、经济更繁华的南梁或东魏完成统一。",
+      "sources": ["zs", "zztj", "ysjx"]
+    }
+  ],
+  "propositions": [
+    {
+      "id": "prop_nine_ranks",
+      "title": "制度漂移：为何“量才”滑向“上品无寒门”？",
+      "requiredShards": ["ly_nine_ranks", "ly_gaopingling", "jk_wuyi_gentry"],
+      "targetRule": "rule_nine_ranks_ossification",
+      "insight": "制度从不在真空中运转。曹魏创九品中正制本为收归选官权，但经高平陵之变司马氏向大族妥协，中正官沦为世族私器；至东晋衣冠南渡，司马皇室不得不以门阀为执政支柱，终成“王与马，共天下”。",
+      "policyScenarioId": "sim_nine_ranks"
+    },
+    {
+      "id": "prop_yongjia_divergence",
+      "title": "永嘉陆沉：同一场浩劫，为何四方走向四条路？",
+      "requiredShards": ["ly_yongjia", "jk_south_migration", "yc_wubao", "gx_hexi_lamp"],
+      "targetRule": "rule_qiaozhi_vs_tuduan",
+      "insight": "311年洛阳陷落并非统一的黑暗结局：中原乡野结坞堡以自保，江南借侨置白籍承接衣冠并加速开发，河西凭地势偏安保存汉魏经学与丝路。整体崩塌瞬间，恰恰是区域路径分化的起点。",
+      "policyScenarioId": "sim_yongjia"
+    },
+    {
+      "id": "prop_sinicization_backlash",
+      "title": "盛世裂痕：太和改制为何在北疆引爆六镇？",
+      "requiredShards": ["ly_luoyang_reform", "ly_heyin", "pc_liuzhen_fuhu", "pc_pingcheng_tribal"],
+      "targetRule": "rule_sinicization_liuzhen_backlash",
+      "insight": "历史改革的收益与代价从不均匀分布。洛阳定姓族、崇文教打造出《洛阳伽蓝记》中的繁华，却把曾经撑起北魏江山的六镇武人边缘化为贱籍“府户”。局部的极致繁华，直接酿成整体的结构性反噬。",
+      "policyScenarioId": "sim_liuzhen"
+    },
+    {
+      "id": "prop_wubao_to_juntian",
+      "title": "秩序重建：从坞堡宗主到均田三长的北方实验",
+      "requiredShards": ["yc_wubao", "yc_huhan_regimes", "pc_sanzhang_juntian"],
+      "targetRule": "rule_wubao_to_sanzhang",
+      "insight": "十六国政权屡起屡灭，根源在于无法穿透豪强坞堡与部落割据获取稳定税源。北魏借离散部落与三长均田制，把依附人口重新编入国家户籍，既缓解流民困局，又为隋唐财政兵役体系打下基石。",
+      "policyScenarioId": "sim_sanzhang"
+    },
+    {
+      "id": "prop_southern_hollowing",
+      "title": "江左困局：门阀空心化、寒人掌权与侯景浩劫",
+      "requiredShards": ["jk_beifu_dianqian", "jk_houjing", "jk_xuanxue_estate", "yc_beiqi_contrast"],
+      "targetRule": "rule_monastic_fiscal_paradox",
+      "insight": "南朝并非单调柔弱：刘裕北府兵曾一度气吞万里。但门阀退化为只享优渥特权而失于实务的“清流”，皇室依赖寒人典签与宗室互相猜忌，加之梁武帝崇佛削弱税源，流将侯景一声叛乱便击碎了江南士族两百年的脆弱秩序。",
+      "policyScenarioId": "sim_southern"
+    },
+    {
+      "id": "prop_guanlong_synthesis",
+      "title": "终局之问：为何终结三百年分裂的是关陇？",
+      "requiredShards": ["gx_hexi_lamp", "gx_fubing_guanlong", "gx_wu_emperor_sui", "pc_liuzhen_fuhu"],
+      "targetRule": "rule_guanlong_fubing_synthesis",
+      "insight": "人口最密、文采最盛的江南与华北邺城都陷入了门阀固化或胡汉撕裂的内耗；反倒是地狭兵少的西魏北周被迫破局——将六镇武人、关中大族与河西汉魏文脉熔铸于府兵制与关陇集团，最终由隋开皇九年（589）平陈，开启隋唐气象。",
+      "policyScenarioId": "sim_guanlong"
+    }
+  ]
+}
